@@ -1,0 +1,2 @@
+# APK binaries are attached to GitHub Releases to keep the Git history small.
+packages/*.apk
