@@ -23,4 +23,4 @@
 - Google Play Store Android TV：<https://www.apkmirror.com/apk/google-inc/google-play-store-android-tv/>
 - 飞牛 TV：<https://fnnas.com/download?key=media_app>
 
-APK 作为 GitHub Release 附件保存；下载后放入本目录，可由根目录的 SHA256SUMS 校验。下载渠道只说明本次来源；APK 版权和使用许可仍归各软件的开发者/厂商。
+APK 在 GitHub Release 中按 1 MiB 分块保存。运行 scripts/restore-release-packages.sh 会下载分块、拼回本表中的 APK，并用 SHA256SUMS 校验。下载渠道只说明本次来源；APK 版权和使用许可仍归各软件的开发者/厂商。

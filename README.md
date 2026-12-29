@@ -56,15 +56,14 @@ adb -P 5038 -s 192.168.1.6:5555 shell getprop ro.product.model
 | Google Play Store | com.android.vending | 53.4.17 | 已安装；冷启动回到商店主界面 |
 | 飞牛 TV | com.trim.tv | 1.5.2 | 已安装；首次启动停在用户协议页 |
 
-APK 文件作为[公开 GitHub Release 附件](https://github.com/jeanbai0818-cloud/skyworth-5aa47-bc20-tv-setup/releases)保存，仓库本身保留教程、包清单、SHA-256 和安装脚本。安装脚本只安装表中成功使用的版本，不会尝试安装 GSF 9。
+APK 作为[公开 GitHub Release 附件](https://github.com/jeanbai0818-cloud/skyworth-5aa47-bc20-tv-setup/releases)按 1 MiB 小块保存，避免大请求超时。仓库本身保留教程、包清单、SHA-256 和下载/还原脚本。还原脚本会拼回 APK 并校验 SHA-256。安装脚本只安装表中成功使用的版本，不会尝试安装 GSF 9。
 
 ## 一键安装
 
 要求电脑已安装 Android Platform Tools。电视 ADB 已开启且连接状态为 device 后运行：
 
 ~~~sh
-gh release download v1.0.0 --pattern '*.apk' --dir packages
-(cd packages && shasum -a 256 -c ../SHA256SUMS)
+./scripts/restore-release-packages.sh
 ./scripts/install-all.sh
 ~~~
 
@@ -78,7 +77,7 @@ TV_SERIAL=192.168.1.6:5555 ADB_SERVER_PORT=5038 ./scripts/install-all.sh
 
 ## 记录与限制
 
-- GSF 9 APK 曾从 APKPure 下载并尝试安装；Android 9 的 Package Manager 拒绝它，返回 INSTALL_FAILED_OLDER_SDK 和 “Requires development platform Q but this is a release platform.” 因此电视保留 GSF 8.0.0。Release 附件名为 GoogleServicesFramework-9-28-DO-NOT-INSTALL.apk，不会被一键脚本安装。
+- GSF 9 APK 曾从 APKPure 下载并尝试安装；Android 9 的 Package Manager 拒绝它，返回 INSTALL_FAILED_OLDER_SDK 和 “Requires development platform Q but this is a release platform.” 因此电视保留 GSF 8.0.0。Release 中对应的分块属于 GoogleServicesFramework-9-28-DO-NOT-INSTALL.apk，不会被一键脚本安装。
 - Play Store 安装在 GSF 之后重新执行一次 adb install -r，随后 READ_GSERVICES 与 WRITE_GSERVICES 显示 granted=true。直接用 pm grant 曾返回 “not a changeable permission type”，不应靠手工授予这两个签名级权限。
 - 飞牛 TV 1.5.2 首次启动进入 com.trim.tv/.ui.protocol.AgreementActivity。安装流程没有代替用户接受协议或登录 NAS。
 - 本仓库不含账号、密码、VPN 配置或媒体数据。FlClash 仅安装 APK，未写入订阅配置。
